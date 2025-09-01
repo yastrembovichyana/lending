@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whereismain.ru/sitemap.xml
+
+# Блокируем доступ к служебным файлам
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
