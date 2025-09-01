@@ -79,8 +79,8 @@ export default function Home() {
             >
               <a 
                 href="https://t.me/Where_is_main" 
-                target="_blank" 
-                rel="noopener noreferrer"
+            target="_blank"
+            rel="noopener noreferrer"
                 className="hover:text-white transition-colors"
               >
                 @Where_is_main
@@ -115,13 +115,13 @@ export default function Home() {
             >
               <a
                 href="https://t.me/Where_is_main"
-                target="_blank"
-                rel="noopener noreferrer"
+            target="_blank"
+            rel="noopener noreferrer"
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-full text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-2xl"
-              >
+          >
                 Написать в Telegram
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+          </a>
             </motion.div>
           </motion.div>
         </div>
@@ -213,8 +213,8 @@ export default function Home() {
               >
                 <a
                   href="https://t.me/Where_is_main"
-                  target="_blank"
-                  rel="noopener noreferrer"
+          target="_blank"
+          rel="noopener noreferrer"
                   className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-full text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-2xl"
                 >
                   Связаться со мной
@@ -227,8 +227,8 @@ export default function Home() {
               >
                 <a
                   href="https://t.me/SilentAskAnon_bot"
-                  target="_blank"
-                  rel="noopener noreferrer"
+          target="_blank"
+          rel="noopener noreferrer"
                   className="inline-flex items-center px-8 py-4 bg-white/10 text-white font-semibold rounded-full text-lg hover:bg-white/20 transition-all duration-300 border border-white/20"
                 >
                   Попробовать бота
