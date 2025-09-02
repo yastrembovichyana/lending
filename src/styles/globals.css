@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0b0f;
+  --panel: #121218;
+  --text: #f2f5f7;
+  --muted: #9aa4ad;
+  --accent-cyan: #00ffe1;
+  --accent-orange: #ff9f43;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Global background image with subtle overlay */
+/* background image now handled by React component using next/image */
+
+* {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 110rem;
+}

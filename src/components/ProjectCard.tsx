@@ -1,94 +1,113 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, LucideIcon } from 'lucide-react';
+'use client';
 
-interface ProjectCardProps {
-  name: string;
-  description: string;
-  icon: LucideIcon;
-  color: string;
-  features: string[];
-  telegram: string;
-  delay?: number;
+import { motion } from 'framer-motion';
+import { projects } from '@/data/projects';
+import type { Project } from '@/lib/types';
+import Badge from '@/components/Badge';
+import Button from '@/components/Button';
+import { cn } from '@/lib/cn';
+import * as Icons from 'lucide-react';
+import { trackClick, trackTag } from '@/lib/analytics';
+import type { SVGProps, ComponentType } from 'react';
+
+function LucideIcon({ name, className }: { name?: string; className?: string }) {
+  type IconType = ComponentType<SVGProps<SVGSVGElement>>;
+  const registry = Icons as unknown as Record<string, IconType>;
+  const IconComp = name ? registry[name] : undefined;
+  if (!IconComp) return null;
+  return <IconComp aria-hidden className={className} />;
 }
 
-export default function ProjectCard({
-  name,
-  description,
-  icon: Icon,
-  color,
-  features,
-  telegram,
-  delay = 0
-}: ProjectCardProps) {
-  const isInDevelopment = telegram === 'В разработке';
-  
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay }}
-      viewport={{ once: true }}
-      whileHover={{ y: -10 }}
-      className="group relative"
-    >
-      <div className={`bg-gradient-to-br ${color} p-8 rounded-2xl h-full relative overflow-hidden`}>
-        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-300" />
-        <div className="relative z-10">
-          <div className="flex items-center mb-6">
-            <motion.div
-              whileHover={{ rotate: 360 }}
-              transition={{ duration: 0.6 }}
-              className="p-3 bg-white/20 rounded-xl mr-4"
-            >
-              <Icon className="h-8 w-8 text-white" />
-            </motion.div>
-            <div>
-              <h3 className="text-2xl font-bold text-white">{name}</h3>
-              <p className="text-white/90">{description}</p>
-            </div>
-          </div>
-          
-          <div className="mb-6">
-            <div className="flex flex-wrap gap-2 mb-4">
-              {features.map((feature, index) => (
-                <motion.span
-                  key={feature}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3, delay: delay + index * 0.1 }}
-                  className="px-3 py-1 bg-white/20 text-white text-sm rounded-full hover:bg-white/30 transition-colors duration-300"
-                >
-                  {feature}
-                </motion.span>
-              ))}
-            </div>
-          </div>
+export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const isWip = project.status === 'wip';
 
-          <div className="flex items-center justify-between">
-            <span className="text-white/80 text-sm">
-              {telegram}
-            </span>
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <a
-                href={!isInDevelopment ? `https://t.me/${telegram.slice(1)}` : '#'}
-                target={!isInDevelopment ? '_blank' : undefined}
-                rel={!isInDevelopment ? 'noopener noreferrer' : undefined}
-                className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  isInDevelopment
-                    ? 'bg-white/20 text-white cursor-not-allowed'
-                    : 'bg-white text-gray-900 hover:bg-white/90'
-                }`}
-              >
-                {isInDevelopment ? 'Скоро' : 'Открыть'}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-            </motion.div>
-          </div>
-        </div>
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ delay: index * 0.06, duration: 0.4 }}
+      whileHover={{ y: -2 }}
+      className={cn(
+        'rounded-xl border border-white/10 bg-[var(--panel)] p-5 shadow-soft transition-colors',
+        'hover:shadow-glow hover:border-[color:var(--accent-cyan)]/40',
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="text-2xl" aria-hidden>{project.emoji}</div>
+        <Badge variant={isWip ? 'wip' : 'default'}>{project.type}</Badge>
       </div>
-    </motion.div>
+
+      <div className="mt-3 flex items-center gap-2">
+        {project.icon ? (
+          <LucideIcon name={project.icon} className="h-5 w-5 text-[var(--accent-cyan)]" />
+        ) : null}
+        <h3 className="text-lg font-semibold">{project.title}</h3>
+      </div>
+      <p className="mt-2 text-sm text-[var(--muted)]">{project.description}</p>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {project.primaryCta ? (
+          <Button
+            href={project.primaryCta.href}
+            disabled={project.primaryCta.disabled}
+            target={project.primaryCta.href.startsWith('http') ? '_blank' : undefined}
+            rel={project.primaryCta.href.startsWith('http') ? 'noopener' : undefined}
+            variant="primary"
+            className=""
+            ariaLabel={`Открыть ${project.title}`}
+            onClick={() => trackClick('cta_primary', project.slug)}
+          >
+            {project.primaryCta.label}
+          </Button>
+        ) : null}
+        {project.secondaryCta ? (
+          <Button
+            href={project.secondaryCta.href}
+            disabled={project.secondaryCta.disabled}
+            target={project.secondaryCta.href.startsWith('http') ? '_blank' : undefined}
+            rel={project.secondaryCta.href.startsWith('http') ? 'noopener' : undefined}
+            variant="ghost"
+            ariaLabel={`Примеры ${project.title}`}
+            onClick={() => trackClick('cta_secondary', project.slug)}
+          >
+            Примеры в канале
+          </Button>
+        ) : null}
+      </div>
+
+      {project.tags?.length ? (
+        <div className="mt-4 flex flex-wrap gap-1.5" aria-label="теги">
+          {project.tags.map((t) => (
+            <button
+              key={t}
+              className="text-xs text-[var(--muted)] hover:text-[var(--text)] underline-offset-2 hover:underline"
+              onClick={() => {
+                trackTag(t);
+                const params = new URLSearchParams(window.location.search);
+                params.set('tag', t);
+                const url = `${window.location.pathname}?${params.toString()}`;
+                window.history.replaceState({}, '', url);
+                document.dispatchEvent(new CustomEvent('tag-filter', { detail: { tag: t } }));
+              }}
+            >
+              #{t}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </motion.article>
+  );
+}
+
+export function ProjectsGrid({ list = projects }: { list?: Project[] }) {
+  return (
+    <section aria-label="Проекты" className="mx-auto max-w-7xl px-6 py-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        {list.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} index={i} />
+        ))}
+      </div>
+    </section>
   );
 }

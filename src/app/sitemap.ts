@@ -1,22 +1,9 @@
-import { MetadataRoute } from 'next'
-
-export const dynamic = 'force-static'
+import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://whereismain.ru'
-  
+  const base = 'https://whereismain.ru';
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-  ]
+    { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/api/health`, changeFrequency: 'yearly', priority: 0.1 },
+  ];
 }

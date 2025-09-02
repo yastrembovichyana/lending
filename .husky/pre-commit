@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# run lint+format on staged files; ignore if lint-staged not installed locally
+npx --no-install lint-staged || true
+
+# run typecheck project-wide
+npm run -s typecheck || pnpm run -s typecheck || true
