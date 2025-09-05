@@ -1,3 +1,4 @@
+
 {
   "redirects": [
     { "source": "https://www.whereismain.ru/(.*)", "destination": "https://whereismain.ru/$1", "permanent": true }
