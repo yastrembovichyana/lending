@@ -23,8 +23,8 @@ export const projects: Project[] = [
     slug: 'govnomet',
     description: 'Никаких правил. Только хаос, рандом и дерьмо во все стороны.',
     primaryCta: {
-      label: 'Открыть @govnomet_bot',
-      href: 'https://t.me/govnomet_bot?start=from_landing',
+      label: 'Открыть @govnomet_rus_bot',
+      href: 'https://t.me/govnomet_rus_bot?start=from_landing',
     },
     secondaryCta: { label: 'Примеры в канале', href: 'https://t.me/Where_is_main' },
     tags: ['telegram', 'fun'],
